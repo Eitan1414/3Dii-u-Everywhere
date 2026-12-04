@@ -1,0 +1,10 @@
+devkitppc-binutils 2.47-2
+devkitppc-cmake 1.1.4-1
+devkitppc-crtls 2.1.0-1
+devkitppc-gcc 16.2.0-1
+devkitppc-mn10200-binutils 2.24-3
+devkitppc-newlib 4.6.0.20260123-4
+devkitppc-rules 1.2.1-1
+general-tools 1.4.4-1
+wut 1.9.2-1
+wut-tools 1.3.5-1

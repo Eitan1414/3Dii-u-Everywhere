@@ -1,0 +1,8 @@
+cffi==2.1.1
+cryptography==51.0.1
+pycparser==3.12
+pycryptodome==4.7.0
+pycryptodomex==3.24.2
+pyctr==0.7.6
+PySide6_Essentials==6.10.1
+shiboken6==6.10.1

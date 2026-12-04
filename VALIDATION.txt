@@ -1,0 +1,24 @@
+3Dii U native Linux package — validation, 2026-12-04
+Upstream: 90ac09e6c717c5022d5aa40f74030854cca11776
+Host: Debian 13 amd64; portable CPython 3.12.16; PySide6 6.10.1.
+
+PASSED:
+- Native static shadergen compiled from the upstream C++ sources.
+- Native static CafeGLSL v0.2.0, deterministic scheduling patch.
+- Actual vertex/fragment shader compilation (project-owned mii_face shaders).
+- Resulting GFD register limits checked by upstream check_registers.
+- All 79 PowerPC runtime source units compiled with devkitPPC GCC 16.2.0.
+- Synthetic, original two-instruction ARM program recompiled to C,
+  compiled and linked for Wii U, converted into a 5,844,487-byte RPX.
+- wuhbtool packaged that RPX as WUHB; WUHB magic verified.
+- builder/test_app.py: cache aliases, stamps, encoding and packaging checks.
+- builder/test_homebrew.py: 4 tests passed.
+- builder/test_pipeline_outputs.py: 11 tests passed.
+- builder/test_compiler_policy.py: 1 test passed.
+- builder/test_window.py: window, navigation, dialogs and both QML layouts.
+
+LIMITS:
+- No retail ROM, user console keys or user system archives were available.
+- No complete retail-game WUP/WUHB build or Wii U/Cemu playtest performed.
+- No test on the user's actual Linux Mint installation or physical GPU.
+- GUI validation uses Qt's offscreen/software rendering platform.
