@@ -1,4 +1,5 @@
-name: Extract 3DiiU Source
+
+name: Import 3DiiU Source ZIP
 
 on:
   workflow_dispatch:
@@ -7,32 +8,36 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  import-source:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Extract source archive
+      - name: Download ZIP archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/archive
+          gh release download source-import \
+            --pattern "*.zip" \
+            --dir /tmp/archive
+
+      - name: Extract ZIP
         shell: bash
         run: |
           set -e
-          shopt -s nullglob dotglob
+          shopt -s dotglob nullglob
 
-          archives=( *.tar.gz )
+          mkdir -p /tmp/source
+          archives=( /tmp/archive/*.zip )
+          test "${#archives[@]}" -eq 1
 
-          if [ "${#archives[@]}" -ne 1 ]; then
-            echo "Exactly one .tar.gz archive is required."
-            exit 1
-          fi
+          unzip -q "${archives[0]}" -d /tmp/source
 
-          TEMP_DIR=$(mktemp -d)
-
-          tar -xzf "${archives[0]}" -C "$TEMP_DIR"
-
-          files=("$TEMP_DIR"/*)
-          SOURCE="$TEMP_DIR"
+          SOURCE=/tmp/source
+          files=( "$SOURCE"/* )
 
           if [ "${#files[@]}" -eq 1 ] && [ -d "${files[0]}" ]; then
             SOURCE="${files[0]}"
@@ -43,9 +48,7 @@ jobs:
             --exclude='.github/workflows/' \
             "$SOURCE/" ./
 
-          rm -rf "$TEMP_DIR"
-
-      - name: Commit and push source code
+      - name: Commit and push source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,7 +56,7 @@ jobs:
           git add -A
 
           if git diff --cached --quiet; then
-            echo "No changes detected."
+            echo "Nothing to commit"
             exit 0
           fi
 
