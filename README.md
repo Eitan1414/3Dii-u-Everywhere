@@ -1,8 +1,8 @@
-# 3Dii U Builder for Android
+# 3Dii U Builder for Android and Linux
 
 An unofficial, experimental Android port of [3Dii U](https://github.com/J-Glitch2502/3dii-u), a project that recompiles Nintendo 3DS software into Wii U applications.
 
-This port provides an Android interface for running the build process locally and exporting an installable WUP package.
+This port provides an Android and Linux interface for running the build process locally and exporting an installable WUP package.
 
 ## Features
 
